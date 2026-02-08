@@ -1,0 +1,10 @@
+# Markdown docs (keep internal)
+*.md
+!README.md
+
+# Images (keep logo/assets)
+# (none ignored for now - we want logo files)
+
+# Other
+.DS_Store
+*.log

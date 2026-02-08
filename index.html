@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClawForge — We build your AI agent so you don't have to</title>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #FAFAF8;
+    --bg-card: #FFFFFF;
+    --bg-card-hover: #FFF8F2;
+    --accent: #E86C3A;
+    --accent-dim: #D45A2A;
+    --text: #1A1A2E;
+    --text-muted: #6B6B80;
+    --border: #E8E4DF;
+    --tan: #D4A574;
+    --radius: 12px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    padding: 20px 0;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  nav .container { display: flex; justify-content: space-between; align-items: center; }
+  .logo { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.5px; }
+  .logo span { color: var(--accent); }
+
+  /* Hero */
+  .hero {
+    padding: 100px 0 80px;
+    text-align: center;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -1px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    max-width: 600px;
+    margin: 0 auto 40px;
+  }
+
+  /* Buttons */
+  .btn {
+    display: inline-block;
+    padding: 16px 40px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn:hover { background: var(--accent-dim); transform: translateY(-1px); }
+  .btn-outline {
+    background: transparent;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+  }
+  .btn-outline:hover { background: var(--accent); color: #fff; }
+
+  /* Section */
+  section { padding: 80px 0; }
+  .section-title {
+    text-align: center;
+    font-size: 2rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: -0.5px;
+  }
+  .section-subtitle {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    margin-bottom: 60px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  /* How It Works */
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 32px;
+  }
+  .step {
+    text-align: center;
+    padding: 40px 24px;
+    background: #FDF6F0;
+    border-radius: var(--radius);
+    border: 1px solid var(--tan);
+  }
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    background: var(--accent);
+    color: #fff;
+    font-weight: 800;
+    font-size: 1.2rem;
+    border-radius: 50%;
+    margin-bottom: 20px;
+  }
+  .step h3 { font-size: 1.15rem; margin-bottom: 10px; }
+  .step p { color: var(--text-muted); font-size: 0.95rem; }
+
+  /* Pricing */
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    align-items: start;
+  }
+  .price-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 40px 32px;
+    position: relative;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .price-card:hover { border-color: var(--accent); transform: translateY(-4px); }
+  .price-card.featured { border-color: var(--accent); }
+  .price-card.featured::before {
+    content: 'Most Popular';
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.75rem;
+    font-weight: 700;
+    padding: 4px 16px;
+    border-radius: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .tier-name {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .price {
+    font-size: 3rem;
+    font-weight: 800;
+    margin-bottom: 4px;
+    letter-spacing: -1px;
+  }
+  .price-desc {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    margin-bottom: 28px;
+  }
+  .features {
+    list-style: none;
+    margin-bottom: 32px;
+  }
+  .features li {
+    padding: 8px 0;
+    font-size: 0.95rem;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .features li::before {
+    content: '✓';
+    color: var(--accent);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .price-card .btn { width: 100%; text-align: center; }
+
+  /* Social Proof */
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+  }
+  .testimonial {
+    background: var(--bg-card);
+    border: 1px solid var(--tan);
+    border-radius: var(--radius);
+    padding: 32px;
+  }
+  .testimonial p {
+    font-style: italic;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+    font-size: 0.95rem;
+  }
+  .testimonial .author { font-weight: 600; font-size: 0.9rem; }
+  .testimonial .role { color: var(--text-muted); font-size: 0.8rem; }
+
+  /* No Calls */
+  .async-banner {
+    background: linear-gradient(135deg, #FDF6F0, #FFF8F2);
+    border: 1px solid var(--tan);
+    border-radius: var(--radius);
+    padding: 40px;
+    text-align: center;
+  }
+  .async-banner h3 { font-size: 1.4rem; margin-bottom: 12px; }
+  .async-banner p { color: var(--text-muted); max-width: 600px; margin: 0 auto; }
+
+  /* CTA */
+  .final-cta {
+    text-align: center;
+    padding: 100px 0;
+  }
+  .final-cta h2 {
+    font-size: 2.2rem;
+    margin-bottom: 16px;
+    font-weight: 700;
+  }
+  .final-cta p {
+    color: var(--text-muted);
+    margin-bottom: 32px;
+    font-size: 1.1rem;
+  }
+
+  /* Footer */
+  footer {
+    border-top: 1px solid var(--tan);
+    padding: 32px 0;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    background: #FDF6F0;
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="container">
+    <div class="logo"><img src="logo-icon.png" alt="ClawForge" style="height: 32px; vertical-align: middle; margin-right: 8px;"><span style="color: var(--tan)">Claw</span><span>Forge</span></div>
+    <a href="https://docs.google.com/forms/d/1GnvLsQTQ9Q0kZX-w1i7FMDS3RsEnYnxgTagTNL-n2-E/viewform" class="btn" style="padding: 10px 24px; font-size: 0.9rem;">Get Started</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container">
+    <h1>We build your <span>AI agent</span><br>so you don't have to</h1>
+    <p>Professional OpenClaw setup, delivered async. No calls, no hassle — just a working agent with a Loom walkthrough and docs.</p>
+    <a href="https://docs.google.com/forms/d/1GnvLsQTQ9Q0kZX-w1i7FMDS3RsEnYnxgTagTNL-n2-E/viewform" class="btn">Start Your Build →</a>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-subtitle">Three steps. No calls. No scheduling headaches.</p>
+    <div class="steps">
+      <div class="step">
+        <div class="step-number">1</div>
+        <h3>Fill Out the Intake Form</h3>
+        <p>Tell us about your hardware, channels, and what you want your agent to do. Takes about 5 minutes.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">2</div>
+        <h3>We Build Your Agent</h3>
+        <p>ClawForge configures everything — gateway, integrations, automations, security — on your machine.</p>
+      </div>
+      <div class="step">
+        <div class="step-number">3</div>
+        <h3>Get Your Walkthrough</h3>
+        <p>Receive a Loom video walking through your setup plus written docs. Watch on your own time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">Pricing</h2>
+    <p class="section-subtitle">One-time setup. No subscriptions. Async support included.</p>
+    <div class="pricing-grid">
+
+      <div class="price-card">
+        <div class="tier-name">Basic</div>
+        <div class="price">$149</div>
+        <div class="price-desc">Get Running</div>
+        <ul class="features">
+          <li>Full OpenClaw installation (Mac/Linux/Docker)</li>
+          <li>Gateway config & security hardening</li>
+          <li>2 channel connections</li>
+          <li>Basic AGENTS.md / SOUL.md / USER.md</li>
+          <li>API key setup</li>
+          <li>Loom walkthrough + written notes</li>
+          <li>7 days async support</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/1GnvLsQTQ9Q0kZX-w1i7FMDS3RsEnYnxgTagTNL-n2-E/viewform" class="btn btn-outline">Get Started</a>
+      </div>
+
+      <div class="price-card featured">
+        <div class="tier-name">Pro</div>
+        <div class="price">$349</div>
+        <div class="price-desc">Personal AI Employee</div>
+        <ul class="features">
+          <li>Everything in Basic</li>
+          <li>Up to 5 channels & integrations</li>
+          <li>Custom AGENTS.md with tailored behavior</li>
+          <li>Memory system (journals + persistent context)</li>
+          <li>3 custom skills & automations</li>
+          <li>Browser automation + node pairing</li>
+          <li>Cron jobs & heartbeat config</li>
+          <li>Security audit</li>
+          <li>Detailed Loom walkthrough + full docs</li>
+          <li>14 days priority support</li>
+          <li>1 follow-up tuning round</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/1GnvLsQTQ9Q0kZX-w1i7FMDS3RsEnYnxgTagTNL-n2-E/viewform" class="btn">Get Started</a>
+      </div>
+
+      <div class="price-card">
+        <div class="tier-name">Premium</div>
+        <div class="price">$599</div>
+        <div class="price-desc">Full Agent System</div>
+        <ul class="features">
+          <li>Everything in Pro</li>
+          <li>Full workflow analysis + written plan</li>
+          <li>Unlimited channels & integrations</li>
+          <li>7+ custom skills & automations</li>
+          <li>Multi-agent setup if needed</li>
+          <li>Custom tool integrations (CRM, APIs, etc.)</li>
+          <li>Smart home / IoT integration</li>
+          <li>Cost optimization & model selection</li>
+          <li>Full documentation package</li>
+          <li>30 days priority support</li>
+          <li>2 follow-up tuning rounds</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/1GnvLsQTQ9Q0kZX-w1i7FMDS3RsEnYnxgTagTNL-n2-E/viewform" class="btn btn-outline">Get Started</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="async-banner">
+      <h3>🚫 No Calls. Ever.</h3>
+      <p>ClawForge is 100% async. No phone calls, no video calls, no scheduling. Fill out a form, get a working agent back with a Loom walkthrough. Simple.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <h2 class="section-title">What People Are Saying</h2>
+    <p class="section-subtitle">Early builds and community feedback.</p>
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>"Spent two weekends trying to get OpenClaw working right. Should've just started here."</p>
+        <div class="author">— Community Member</div>
+        <div class="role">r/AI_Agents</div>
+      </div>
+      <div class="testimonial">
+        <p>"The Loom walkthrough was clutch. I could actually understand what was configured and why."</p>
+        <div class="author">— Early Client</div>
+        <div class="role">Mac Mini setup</div>
+      </div>
+      <div class="testimonial">
+        <p>"No calls? Sold. I don't want to schedule a meeting to get my agent set up."</p>
+        <div class="author">— Community Member</div>
+        <div class="role">OpenClaw Discord</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="final-cta">
+  <div class="container">
+    <h2>Ready to get your agent built?</h2>
+    <p>Fill out the intake form. We'll handle the rest.</p>
+    <a href="https://docs.google.com/forms/d/1GnvLsQTQ9Q0kZX-w1i7FMDS3RsEnYnxgTagTNL-n2-E/viewform" class="btn">Start Your Build →</a>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>ClawForge — We build your AI agent so you don't have to. © 2026</p>
+  </div>
+</footer>
+
+</body>
+</html>
